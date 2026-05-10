@@ -1,6 +1,6 @@
 {
-  "total": 8,
-  "success": 8,
+  "total": 10,
+  "success": 10,
   "failed": 0,
   "skipped": 0,
   "success_rate": 1.0,
@@ -147,6 +147,41 @@
       "stride": 5,
       "elapsed_sec": 30.669089794158936,
       "error": null
+    },
+    {
+      "scene_path": "configs/generated_scenes/scene_000008.json",
+      "demo_id": "demo_000008",
+      "demo_dir": "outputs/demos/demo_000008",
+      "record_returncode": 0,
+      "validate_returncode": 0,
+      "status": "success",
+      "success": true,
+      "grasp_status": "success",
+      "best_grasp_candidate_id": 1,
+      "place_success": true,
+      "place_xy_error": 0.055981285870075226,
+      "num_frames": 1075,
+      "stride": 5,
+      "elapsed_sec": 41.68911147117615,
+      "error": null
+    },
+    {
+      "scene_path": "configs/generated_scenes/scene_000009.json",
+      "demo_id": "demo_000009",
+      "demo_dir": "outputs/demos/demo_000009",
+      "record_returncode": 0,
+      "validate_returncode": 0,
+      "status": "success",
+      "success": true,
+      "grasp_status": "success",
+      "best_grasp_candidate_id": 0,
+      "place_success": true,
+      "place_xy_error": 0.04021327942609787,
+      "num_frames": 753,
+      "stride": 5,
+      "elapsed_sec": 31.6719753742218,
+      "error": null
     }
-  ]
+  ],
+  "manifest_returncode": 0
 }

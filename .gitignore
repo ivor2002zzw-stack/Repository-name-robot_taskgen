@@ -36,3 +36,17 @@ configs/generated_scenes/
 # Editor/system files
 .vscode/
 .DS_Store
+
+# Extra safety for demo trajectories / frames
+outputs/demos/**/states.jsonl
+outputs/demos/**/actions.jsonl
+outputs/demos/**/frames/
+
+# Backup files
+*.bak
+*.bak_*
+*_bak*
+*_backup*
+
+# Keep dataset summary
+!outputs/demos/dataset_summary.json
