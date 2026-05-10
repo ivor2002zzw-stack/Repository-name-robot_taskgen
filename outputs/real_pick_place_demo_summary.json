@@ -1,0 +1,29 @@
+{
+  "demo_id": "demo_000007",
+  "scene_path": "/home/ubuntu/fruit/projects/robot_taskgen/configs/generated_scenes/scene_000007.json",
+  "seed": 7,
+  "instruction": "pick the red cube and place it on the right side of the table",
+  "target_object": "red_cube_0",
+  "target_position": [
+    0.6521682621542273,
+    0.023250073661450266,
+    0.4
+  ],
+  "success": true,
+  "grasp_status": "success",
+  "best_grasp_candidate_id": 0,
+  "grasp_final_z_delta": 0.15611252188682556,
+  "place_success": true,
+  "place_xy_error": 0.029127981513738632,
+  "num_frames": 753,
+  "created_by_script": "scripts/record_real_pick_place_demo.py",
+  "demo_record_every_n_steps": 5,
+  "source_script": "scripts/test_real_pick_place.py",
+  "status": "success",
+  "final_object_position": [
+    0.6636133790016174,
+    -0.0035351619590073824,
+    0.39999982714653015
+  ],
+  "demo_dir": "outputs/demos/demo_000007"
+}

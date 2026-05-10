@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.ipynb_checkpoints/
+
+# Logs / cache
+*.log
+logs/
+.cache/
+
+# Isaac Sim / generated images
+outputs/rendered_scenes/
+outputs/*.png
+outputs/*.jpg
+outputs/*.jpeg
+outputs/*.mp4
+
+# Demo data can be large
+outputs/demos/demo_*/
+outputs/demos/*_bak*/
+outputs/demos/*backup*/
+outputs/demos/*.jsonl
+
+# Keep useful summaries/manifests
+!outputs/demos/manifest.json
+!outputs/demos/batch_record_summary.json
+!outputs/real_grasp_batch_summary.json
+!outputs/real_pick_place_batch_summary*.json
+!outputs/real_pick_place_demo_summary.json
+
+# Regeneratable scene batches
+configs/generated_scenes/
+
+# Editor/system files
+.vscode/
+.DS_Store

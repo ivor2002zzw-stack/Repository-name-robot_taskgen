@@ -1,0 +1,20 @@
+{
+  "total": 1,
+  "success": 1,
+  "failed": 0,
+  "success_rate": 1.0,
+  "scene_dir": "/home/ubuntu/fruit/projects/robot_taskgen/configs/generated_scenes",
+  "max_candidates": 15,
+  "results": [
+    {
+      "scene_path": "/home/ubuntu/fruit/projects/robot_taskgen/configs/generated_scenes/scene_000000.json",
+      "seed": 0,
+      "target_object": "red_cube_0",
+      "returncode": 0,
+      "status": "success",
+      "best_candidate_id": 3,
+      "final_z_delta": 0.08826097846031189,
+      "max_z_delta": 0.08826097846031189
+    }
+  ]
+}

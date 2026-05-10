@@ -1,0 +1,435 @@
+from isaacsim import SimulationApp
+
+simulation_app = SimulationApp({"headless": False})
+
+import json
+import time
+from pathlib import Path
+
+import numpy as np
+from pxr import UsdGeom, Gf
+
+import omni.usd
+import omni.kit.viewport.utility
+from omni.kit.viewport.utility import capture_viewport_to_file
+
+from isaacsim.core.api import World
+from isaacsim.core.api.objects import FixedCuboid, DynamicCuboid
+
+
+try:
+    from isaacsim.robot.manipulators.examples.franka import Franka
+except Exception:
+    from omni.isaac.franka import Franka
+
+
+try:
+    from isaacsim.robot.manipulators.examples.franka.controllers.rmpflow_controller import RMPFlowController
+except Exception:
+    from omni.isaac.franka.controllers.rmpflow_controller import RMPFlowController
+
+
+PROJECT_DIR = Path("/home/ubuntu/fruit/projects/robot_taskgen")
+SCENE_CONFIG_PATH = PROJECT_DIR / "configs" / "generated_scene_config.json"
+OUTPUT_DIR = PROJECT_DIR / "outputs"
+
+OUTPUT_INIT = OUTPUT_DIR / "real_grasp_init.png"
+OUTPUT_ABOVE = OUTPUT_DIR / "real_grasp_above.png"
+OUTPUT_GRASP = OUTPUT_DIR / "real_grasp_pose.png"
+OUTPUT_CLOSED = OUTPUT_DIR / "real_grasp_closed.png"
+OUTPUT_LIFTED = OUTPUT_DIR / "real_grasp_lifted.png"
+
+
+COLOR_MAP = {
+    "red": np.array([1.0, 0.0, 0.0]),
+    "blue": np.array([0.0, 0.0, 1.0]),
+    "green": np.array([0.0, 1.0, 0.0]),
+    "yellow": np.array([1.0, 1.0, 0.0]),
+    "white": np.array([1.0, 1.0, 1.0]),
+    "black": np.array([0.0, 0.0, 0.0]),
+}
+
+
+def load_json(path: Path) -> dict:
+    with path.open("r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def add_table(world: World, table_cfg: dict):
+    return world.scene.add(
+        FixedCuboid(
+            prim_path="/World/table",
+            name="table",
+            position=np.array(table_cfg["center"], dtype=np.float32),
+            scale=np.array(table_cfg["size"], dtype=np.float32),
+            color=np.array([0.45, 0.30, 0.18]),
+        )
+    )
+
+
+def add_object(world: World, obj_cfg: dict, dynamic: bool):
+    color = COLOR_MAP[obj_cfg["color"]]
+    cls = DynamicCuboid if dynamic else FixedCuboid
+
+    return world.scene.add(
+        cls(
+            prim_path=f"/World/{obj_cfg['name']}",
+            name=obj_cfg["name"],
+            position=np.array(obj_cfg["position"], dtype=np.float32),
+            scale=np.array(obj_cfg["size"], dtype=np.float32),
+            color=color,
+        )
+    )
+
+
+def create_overview_camera(stage, prim_path="/World/OverviewCamera"):
+    cam = UsdGeom.Camera.Define(stage, prim_path)
+    cam.CreateFocalLengthAttr(18.0)
+    cam.CreateFocusDistanceAttr(1.5)
+
+    xform = UsdGeom.Xformable(cam.GetPrim())
+    xform.ClearXformOpOrder()
+
+    translate_op = xform.AddTranslateOp()
+    translate_op.Set(Gf.Vec3d(0.35, -0.35, 1.8))
+
+    return prim_path
+
+
+def capture_image(world: World, output_path: Path):
+    stage = omni.usd.get_context().get_stage()
+    camera_path = "/World/OverviewCamera"
+
+    if not stage.GetPrimAtPath(camera_path).IsValid():
+        create_overview_camera(stage, camera_path)
+
+    viewport = omni.kit.viewport.utility.get_active_viewport()
+    viewport.camera_path = camera_path
+
+    for _ in range(60):
+        world.step(render=True)
+
+    capture_viewport_to_file(viewport, str(output_path))
+
+    for _ in range(90):
+        world.step(render=True)
+        time.sleep(0.01)
+
+    print(f"Saved image: {output_path}")
+
+
+def get_ee_pose(franka):
+    if hasattr(franka, "end_effector"):
+        return franka.end_effector.get_world_pose()
+
+    if hasattr(franka, "gripper") and hasattr(franka.gripper, "get_world_pose"):
+        return franka.gripper.get_world_pose()
+
+    raise RuntimeError("Cannot find Franka end effector pose API.")
+
+
+def get_pos(obj):
+    pos, _ = obj.get_world_pose()
+    return np.asarray(pos, dtype=np.float32)
+
+
+def print_pose(obj, label: str):
+    pos, quat = obj.get_world_pose()
+    print()
+    print("=" * 80)
+    print(label)
+    print("position:", np.asarray(pos))
+    print("orientation_wxyz:", np.asarray(quat))
+    return np.asarray(pos), np.asarray(quat)
+
+
+def set_gripper(franka, value: float):
+    joints = franka.get_joint_positions().copy()
+    joints[-2] = value
+    joints[-1] = value
+    franka.set_joint_positions(joints)
+
+
+def print_grasp_error(franka, cube, label: str):
+    ee_pos, ee_quat = get_ee_pose(franka)
+    cube_pos, cube_quat = cube.get_world_pose()
+
+    ee_pos = np.asarray(ee_pos, dtype=np.float32)
+    cube_pos = np.asarray(cube_pos, dtype=np.float32)
+
+    diff = ee_pos - cube_pos
+    xy_error = np.linalg.norm(diff[:2])
+    z_error = diff[2]
+    dist_3d = np.linalg.norm(diff)
+
+    print()
+    print("=" * 80)
+    print(label)
+    print("ee_pos:", ee_pos)
+    print("cube_pos:", cube_pos)
+    print("ee_minus_cube:", diff)
+    print("xy_error:", float(xy_error))
+    print("z_error:", float(z_error))
+    print("dist_3d:", float(dist_3d))
+    print("gripper_joints:", franka.get_joint_positions()[-2:])
+
+    return {
+        "ee_pos": ee_pos,
+        "cube_pos": cube_pos,
+        "xy_error": float(xy_error),
+        "z_error": float(z_error),
+        "dist_3d": float(dist_3d),
+    }
+
+
+
+def close_gripper_slowly(world, franka, start=0.04, end=0.0, steps=160):
+    """
+    Slowly close gripper to allow physical contact to form.
+    This is more realistic than instantly setting finger joints to 0.
+    """
+    values = np.linspace(start, end, steps)
+
+    for i, value in enumerate(values):
+        set_gripper(franka, float(value))
+        world.step(render=True)
+
+        if i % 40 == 0:
+            joints = franka.get_joint_positions()
+            print(f"closing step={i}, finger_joints={joints[-2:]}")
+
+    for _ in range(120):
+        set_gripper(franka, float(end))
+        world.step(render=True)
+
+    print("Final gripper joints after slow close:", franka.get_joint_positions()[-2:])
+
+
+def move_ee_to(world, franka, controller, target_pos, target_orientation, steps=400, label="move"):
+    print()
+    print("=" * 80)
+    print(label)
+    print("target_pos:", np.asarray(target_pos))
+    print("target_orientation:", np.asarray(target_orientation))
+
+    for step in range(steps):
+        actions = controller.forward(
+            target_end_effector_position=np.asarray(target_pos, dtype=np.float32),
+            target_end_effector_orientation=np.asarray(target_orientation, dtype=np.float32),
+        )
+        franka.apply_action(actions)
+        world.step(render=True)
+
+        if step % 100 == 0:
+            ee_pos, _ = get_ee_pose(franka)
+            dist = np.linalg.norm(np.asarray(ee_pos) - np.asarray(target_pos))
+            print(f"step={step}, ee_pos={np.asarray(ee_pos)}, dist_to_target={dist:.4f}")
+
+    ee_pos, ee_quat = get_ee_pose(franka)
+    dist = np.linalg.norm(np.asarray(ee_pos) - np.asarray(target_pos))
+    print("final_ee_pos:", np.asarray(ee_pos))
+    print("final_distance_to_target:", float(dist))
+    return np.asarray(ee_pos), np.asarray(ee_quat), float(dist)
+
+
+def main():
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+    scene_cfg = load_json(SCENE_CONFIG_PATH)
+
+    target_object_name = scene_cfg["goal"]["target_object"]
+    target_obj_cfg = None
+    for obj_cfg in scene_cfg["objects"]:
+        if obj_cfg["name"] == target_object_name:
+            target_obj_cfg = obj_cfg
+            break
+
+    if target_obj_cfg is None:
+        raise RuntimeError(f"Target object not found: {target_object_name}")
+
+    cube_size = float(target_obj_cfg["size"][0])
+
+    print("Target object:", target_object_name)
+    print("Target object config:")
+    print(json.dumps(target_obj_cfg, indent=2))
+    print("cube_size:", cube_size)
+
+    print("Creating world...")
+    world = World(stage_units_in_meters=1.0)
+    world.scene.add_default_ground_plane()
+
+    print("Adding table...")
+    add_table(world, scene_cfg["table"])
+
+    print("Adding objects...")
+    objects = {}
+    for obj_cfg in scene_cfg["objects"]:
+        is_target = obj_cfg["name"] == target_object_name
+        obj = add_object(world, obj_cfg, dynamic=is_target)
+        objects[obj_cfg["name"]] = obj
+        print(f"Added {obj_cfg['name']} dynamic={is_target}")
+
+    target_cube = objects[target_object_name]
+
+    print("Adding Franka...")
+    franka = world.scene.add(
+        Franka(
+            prim_path="/World/Franka",
+            name="franka",
+            position=np.array([0.35, -0.65, 0.0]),
+        )
+    )
+
+    print("Creating RMPFlow controller...")
+    controller = RMPFlowController(
+        name="rmpflow_controller",
+        robot_articulation=franka,
+    )
+
+    print("Resetting world...")
+    world.reset()
+    controller.reset()
+
+    for _ in range(180):
+        world.step(render=True)
+
+    print("Opening gripper...")
+    set_gripper(franka, 0.04)
+    for _ in range(80):
+        world.step(render=True)
+
+    cube_start_pos, _ = print_pose(target_cube, "Target cube pose at start")
+    print("Initial Franka joints:", franka.get_joint_positions())
+    print_grasp_error(franka, target_cube, "Initial grasp error")
+    capture_image(world, OUTPUT_INIT)
+
+    cube_pos = get_pos(target_cube)
+
+    # 真实抓取调试参数
+    # 目标：让 gripper 尽可能接近 cube 中心上方，并且不要太高。
+    #
+    # 之前 RMPFlow 在 y 方向存在系统偏差，所以保留 y offset。
+    # 如果后续 xy_error 仍大，可以调这个 offset。
+    grasp_xy_offset = np.array([0.0, 0.0, 0.0], dtype=np.float32)
+
+    # 方块顶部高度：cube_pos.z + cube_size/2
+    cube_top_z = cube_pos[2] + cube_size / 2.0
+
+    above_pick = np.array([
+        cube_pos[0],
+        cube_pos[1],
+        cube_pos[2] + 0.25,
+    ], dtype=np.float32) + grasp_xy_offset
+
+    # 真实抓取关键：grasp_pose 要比 pregrasp 更低。
+    # 这里把目标末端放在 cube top 上方约 3cm。
+    # 如果还是太高，再降低到 +0.01 或 +0.02。
+    grasp_pose = np.array([
+        cube_pos[0],
+        cube_pos[1],
+        cube_top_z - 0.01,
+    ], dtype=np.float32) + grasp_xy_offset
+
+    lifted = np.array([
+        cube_pos[0],
+        cube_pos[1],
+        cube_pos[2] + 0.34,
+    ], dtype=np.float32) + grasp_xy_offset
+
+    # 先使用当前最容易让 RMPFlow 收敛的末端姿态。
+    target_orientation = np.array([0.0, 0.0, 1.0, 0.0], dtype=np.float32)
+
+    print()
+    print("=" * 80)
+    print("Waypoints")
+    print("cube_pos:", cube_pos)
+    print("cube_top_z:", cube_top_z)
+    print("above_pick:", above_pick)
+    print("grasp_pose:", grasp_pose)
+    print("lifted:", lifted)
+
+    # 1. Move above cube
+    move_ee_to(
+        world,
+        franka,
+        controller,
+        above_pick,
+        target_orientation,
+        steps=600,
+        label="Move to above_pick",
+    )
+    print_grasp_error(franka, target_cube, "After above_pick")
+    capture_image(world, OUTPUT_ABOVE)
+
+    # 2. Move down to real grasp pose
+    move_ee_to(
+        world,
+        franka,
+        controller,
+        grasp_pose,
+        target_orientation,
+        steps=800,
+        label="Move to grasp_pose",
+    )
+    grasp_err = print_grasp_error(franka, target_cube, "At grasp_pose before closing")
+    capture_image(world, OUTPUT_GRASP)
+
+    # 如果 XY 还差太多，真实抓取大概率不会成功，但我们仍然继续测试。
+    if grasp_err["xy_error"] > 0.035:
+        print()
+        print("WARNING: XY error is larger than 3.5cm. Real grasp may fail.")
+    if grasp_err["z_error"] > 0.12:
+        print()
+        print("WARNING: EE is probably too high above cube. Real grasp may fail.")
+
+    # 3. Close gripper
+    print()
+    print("=" * 80)
+    print("Closing gripper slowly...")
+    close_gripper_slowly(world, franka, start=0.04, end=0.0, steps=160)
+
+    print("Gripper joints after closing:", franka.get_joint_positions()[-2:])
+    print_grasp_error(franka, target_cube, "After closing gripper")
+    print_pose(target_cube, "Target cube pose after gripper close")
+    capture_image(world, OUTPUT_CLOSED)
+
+    # 4. Lift
+    move_ee_to(
+        world,
+        franka,
+        controller,
+        lifted,
+        target_orientation,
+        steps=700,
+        label="Lift after closing gripper",
+    )
+
+    for _ in range(160):
+        world.step(render=True)
+
+    cube_final_pos, _ = print_pose(target_cube, "Target cube pose after lift")
+    print_grasp_error(franka, target_cube, "After lift")
+    capture_image(world, OUTPUT_LIFTED)
+
+    z_delta = float(cube_final_pos[2] - cube_start_pos[2])
+
+    print()
+    print("=" * 80)
+    print("Real grasp lift result")
+    print("cube_start_z:", float(cube_start_pos[2]))
+    print("cube_final_z:", float(cube_final_pos[2]))
+    print("z_delta:", z_delta)
+
+    if z_delta > 0.05:
+        print("SUCCESS: cube appears to be physically lifted.")
+    else:
+        print("FAILURE: cube was not physically lifted.")
+
+    print()
+    print("Done: real grasp lift test finished.")
+    print("Closing Isaac Sim...")
+    simulation_app.close()
+
+
+if __name__ == "__main__":
+    main()

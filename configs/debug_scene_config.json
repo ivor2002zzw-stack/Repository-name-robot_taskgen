@@ -1,0 +1,34 @@
+{
+  "task_id": "debug_0001",
+  "instruction": "pick the red cube and place it on the right side of the table",
+  "seed": 42,
+  "table": {
+    "center": [0.5, 0.0, 0.35],
+    "size": [0.8, 0.6, 0.05]
+  },
+  "objects": [
+    {
+      "name": "red_cube",
+      "type": "cube",
+      "color": "red",
+      "size": [0.08, 0.08, 0.08],
+      "position": [0.4, -0.1, 0.415]
+    },
+    {
+      "name": "blue_cube",
+      "type": "cube",
+      "color": "blue",
+      "size": [0.08, 0.08, 0.08],
+      "position": [0.6, 0.12, 0.415]
+    }
+  ],
+  "goal": {
+    "target_object": "red_cube",
+    "target_region": "right_side",
+    "target_position": [0.68, 0.20, 0.415]
+  },
+  "camera": {
+    "type": "viewport_topdown",
+    "output_image": "outputs/viewport_tabletop.png"
+  }
+}

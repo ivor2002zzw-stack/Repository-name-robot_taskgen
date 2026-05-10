@@ -1,0 +1,153 @@
+{
+  "dataset_root": "outputs/demos",
+  "manifest_path": "outputs/demos/manifest.json",
+  "num_demos": 4,
+  "num_success": 4,
+  "num_failed": 0,
+  "success_rate": 1.0,
+  "total_frames": 6038,
+  "average_num_frames": 1509.5,
+  "average_place_xy_error_success_only": 0.03610569052398205,
+  "demos": [
+    {
+      "demo_id": "demo_000000",
+      "demo_dir": "outputs/demos/demo_000000",
+      "metadata_path": "outputs/demos/demo_000000/metadata.json",
+      "scene_path": "/home/ubuntu/fruit/projects/robot_taskgen/configs/generated_scenes/scene_000000.json",
+      "seed": 0,
+      "instruction": "pick the red cube and place it on the right side of the table",
+      "target_object": "red_cube_0",
+      "target_position": [
+        0.6669167026326634,
+        -0.09066778288838814,
+        0.4
+      ],
+      "success": true,
+      "status": "success",
+      "grasp_status": "success",
+      "best_grasp_candidate_id": 3,
+      "grasp_final_z_delta": 0.08826097846031189,
+      "place_success": true,
+      "place_xy_error": 0.031114188954234123,
+      "final_object_position": [
+        0.6803686022758484,
+        -0.1187237948179245,
+        0.39999985694885254
+      ],
+      "num_frames": 1799,
+      "stride": 5,
+      "created_by_script": "scripts/record_real_pick_place_demo.py",
+      "source_script": "scripts/test_real_pick_place.py",
+      "states_path": "outputs/demos/demo_000000/states.jsonl",
+      "actions_path": "outputs/demos/demo_000000/actions.jsonl",
+      "states_lines": 1799,
+      "actions_lines": 1799,
+      "frame_count_matches": true
+    },
+    {
+      "demo_id": "demo_000001",
+      "demo_dir": "outputs/demos/demo_000001",
+      "metadata_path": "outputs/demos/demo_000001/metadata.json",
+      "scene_path": "/home/ubuntu/fruit/projects/robot_taskgen/configs/generated_scenes/scene_000001.json",
+      "seed": 1,
+      "instruction": "pick the red cube and place it on the right side of the table",
+      "target_object": "red_cube_0",
+      "target_position": [
+        0.7220800676663779,
+        -0.0831528916656356,
+        0.4
+      ],
+      "success": true,
+      "status": "success",
+      "grasp_status": "success",
+      "best_grasp_candidate_id": 3,
+      "grasp_final_z_delta": 0.054983049631118774,
+      "place_success": true,
+      "place_xy_error": 0.03275275602936745,
+      "final_object_position": [
+        0.7405730485916138,
+        -0.11018531769514084,
+        0.3999997675418854
+      ],
+      "num_frames": 1687,
+      "stride": 5,
+      "created_by_script": "scripts/record_real_pick_place_demo.py",
+      "source_script": "scripts/test_real_pick_place.py",
+      "states_path": "outputs/demos/demo_000001/states.jsonl",
+      "actions_path": "outputs/demos/demo_000001/actions.jsonl",
+      "states_lines": 1687,
+      "actions_lines": 1687,
+      "frame_count_matches": true
+    },
+    {
+      "demo_id": "demo_000002",
+      "demo_dir": "outputs/demos/demo_000002",
+      "metadata_path": "outputs/demos/demo_000002/metadata.json",
+      "scene_path": "/home/ubuntu/fruit/projects/robot_taskgen/configs/generated_scenes/scene_000002.json",
+      "seed": 2,
+      "instruction": "pick the red cube and place it on the right side of the table",
+      "target_object": "red_cube_0",
+      "target_position": [
+        0.7220348092820064,
+        -0.0012881029514986986,
+        0.4
+      ],
+      "success": true,
+      "status": "success",
+      "grasp_status": "success",
+      "best_grasp_candidate_id": 0,
+      "grasp_final_z_delta": 0.16718453168869019,
+      "place_success": true,
+      "place_xy_error": 0.0494416281580925,
+      "final_object_position": [
+        0.7607859373092651,
+        -0.0319935567677021,
+        0.39999979734420776
+      ],
+      "num_frames": 753,
+      "stride": 5,
+      "created_by_script": "scripts/record_real_pick_place_demo.py",
+      "source_script": "scripts/test_real_pick_place.py",
+      "states_path": "outputs/demos/demo_000002/states.jsonl",
+      "actions_path": "outputs/demos/demo_000002/actions.jsonl",
+      "states_lines": 753,
+      "actions_lines": 753,
+      "frame_count_matches": true
+    },
+    {
+      "demo_id": "demo_stride_5",
+      "demo_dir": "outputs/demos/demo_stride_5",
+      "metadata_path": "outputs/demos/demo_stride_5/metadata.json",
+      "scene_path": "/home/ubuntu/fruit/projects/robot_taskgen/configs/generated_scenes/scene_000000.json",
+      "seed": 0,
+      "instruction": "pick the red cube and place it on the right side of the table",
+      "target_object": "red_cube_0",
+      "target_position": [
+        0.6669167026326634,
+        -0.09066778288838814,
+        0.4
+      ],
+      "success": true,
+      "status": "success",
+      "grasp_status": "success",
+      "best_grasp_candidate_id": 3,
+      "grasp_final_z_delta": 0.08826097846031189,
+      "place_success": true,
+      "place_xy_error": 0.031114188954234123,
+      "final_object_position": [
+        0.6803686022758484,
+        -0.1187237948179245,
+        0.39999985694885254
+      ],
+      "num_frames": 1799,
+      "stride": 5,
+      "created_by_script": "scripts/record_real_pick_place_demo.py",
+      "source_script": "scripts/test_real_pick_place.py",
+      "states_path": "outputs/demos/demo_stride_5/states.jsonl",
+      "actions_path": "outputs/demos/demo_stride_5/actions.jsonl",
+      "states_lines": 1799,
+      "actions_lines": 1799,
+      "frame_count_matches": true
+    }
+  ]
+}

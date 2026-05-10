@@ -1,0 +1,23 @@
+{
+  "task_id": "task_0001",
+  "instruction": "pick the red cube and place it on the right side of the table",
+  "task_type": "pick_place",
+  "seed": 42,
+  "objects": [
+    {
+      "type": "cube",
+      "color": "red"
+    },
+    {
+      "type": "cube",
+      "color": "blue"
+    }
+  ],
+  "goal": {
+    "target_object": {
+      "type": "cube",
+      "color": "red"
+    },
+    "target_region": "right_side"
+  }
+}

@@ -1,0 +1,499 @@
+{
+  "total": 20,
+  "grasp_success": 20,
+  "place_success": 18,
+  "grasp_success_rate": 1.0,
+  "place_success_rate": 0.9,
+  "success_rate": 0.9,
+  "average_place_xy_error": 0.46064753998070956,
+  "scene_dir": "/home/ubuntu/fruit/projects/robot_taskgen/configs/generated_scenes",
+  "max_candidates": 15,
+  "failures": [
+    {
+      "scene_path": "/home/ubuntu/fruit/projects/robot_taskgen/configs/generated_scenes/scene_000013.json",
+      "seed": 13,
+      "target_object": "red_cube_0",
+      "returncode": 0,
+      "status": "place_failed",
+      "grasp_status": "success",
+      "best_grasp_candidate_id": 1,
+      "grasp_final_z_delta": -0.36994272470474243,
+      "target_position": [
+        0.7047840123761714,
+        -0.16484248385486566,
+        0.4
+      ],
+      "final_object_position": [
+        3.876934766769409,
+        -8.016088485717773,
+        0.02499881200492382
+      ],
+      "place_xy_error": 8.467857360839844,
+      "place_success": false
+    },
+    {
+      "scene_path": "/home/ubuntu/fruit/projects/robot_taskgen/configs/generated_scenes/scene_000017.json",
+      "seed": 17,
+      "target_object": "red_cube_0",
+      "returncode": 0,
+      "status": "place_failed",
+      "grasp_status": "success",
+      "best_grasp_candidate_id": 1,
+      "grasp_final_z_delta": 0.21467968821525574,
+      "target_position": [
+        0.723875727551832,
+        0.05520235691632014,
+        0.4
+      ],
+      "final_object_position": [
+        0.700786292552948,
+        -0.013420483097434044,
+        0.3999996483325958
+      ],
+      "place_xy_error": 0.07240314036607742,
+      "place_success": false
+    }
+  ],
+  "results": [
+    {
+      "scene_path": "/home/ubuntu/fruit/projects/robot_taskgen/configs/generated_scenes/scene_000000.json",
+      "seed": 0,
+      "target_object": "red_cube_0",
+      "returncode": 0,
+      "status": "success",
+      "grasp_status": "success",
+      "best_grasp_candidate_id": 3,
+      "grasp_final_z_delta": 0.08826097846031189,
+      "target_position": [
+        0.6669167026326634,
+        -0.09066778288838814,
+        0.4
+      ],
+      "final_object_position": [
+        0.6803686022758484,
+        -0.1187237948179245,
+        0.39999985694885254
+      ],
+      "place_xy_error": 0.031114188954234123,
+      "place_success": true
+    },
+    {
+      "scene_path": "/home/ubuntu/fruit/projects/robot_taskgen/configs/generated_scenes/scene_000001.json",
+      "seed": 1,
+      "target_object": "red_cube_0",
+      "returncode": 0,
+      "status": "success",
+      "grasp_status": "success",
+      "best_grasp_candidate_id": 3,
+      "grasp_final_z_delta": 0.054983049631118774,
+      "target_position": [
+        0.7220800676663779,
+        -0.0831528916656356,
+        0.4
+      ],
+      "final_object_position": [
+        0.7405730485916138,
+        -0.11018531769514084,
+        0.3999997675418854
+      ],
+      "place_xy_error": 0.03275275602936745,
+      "place_success": true
+    },
+    {
+      "scene_path": "/home/ubuntu/fruit/projects/robot_taskgen/configs/generated_scenes/scene_000002.json",
+      "seed": 2,
+      "target_object": "red_cube_0",
+      "returncode": 0,
+      "status": "success",
+      "grasp_status": "success",
+      "best_grasp_candidate_id": 0,
+      "grasp_final_z_delta": 0.16718453168869019,
+      "target_position": [
+        0.7220348092820064,
+        -0.0012881029514986986,
+        0.4
+      ],
+      "final_object_position": [
+        0.7607859373092651,
+        -0.0319935567677021,
+        0.39999979734420776
+      ],
+      "place_xy_error": 0.0494416281580925,
+      "place_success": true
+    },
+    {
+      "scene_path": "/home/ubuntu/fruit/projects/robot_taskgen/configs/generated_scenes/scene_000003.json",
+      "seed": 3,
+      "target_object": "red_cube_0",
+      "returncode": 0,
+      "status": "success",
+      "grasp_status": "success",
+      "best_grasp_candidate_id": 3,
+      "grasp_final_z_delta": 0.0651441216468811,
+      "target_position": [
+        0.6863724516983691,
+        -0.18230720800525047,
+        0.4
+      ],
+      "final_object_position": [
+        0.6690933108329773,
+        -0.18275973200798035,
+        0.3999997675418854
+      ],
+      "place_xy_error": 0.017285073176026344,
+      "place_success": true
+    },
+    {
+      "scene_path": "/home/ubuntu/fruit/projects/robot_taskgen/configs/generated_scenes/scene_000004.json",
+      "seed": 4,
+      "target_object": "red_cube_0",
+      "returncode": 0,
+      "status": "success",
+      "grasp_status": "success",
+      "best_grasp_candidate_id": 7,
+      "grasp_final_z_delta": 0.12435951828956604,
+      "target_position": [
+        0.7360523573249123,
+        0.016122134903868296,
+        0.4
+      ],
+      "final_object_position": [
+        0.7241058349609375,
+        -0.0297402236610651,
+        0.3999997675418854
+      ],
+      "place_xy_error": 0.047392770648002625,
+      "place_success": true
+    },
+    {
+      "scene_path": "/home/ubuntu/fruit/projects/robot_taskgen/configs/generated_scenes/scene_000005.json",
+      "seed": 5,
+      "target_object": "red_cube_0",
+      "returncode": 0,
+      "status": "success",
+      "grasp_status": "success",
+      "best_grasp_candidate_id": 1,
+      "grasp_final_z_delta": 0.2367231845855713,
+      "target_position": [
+        0.7403706418897134,
+        -0.02477687065303047,
+        0.4
+      ],
+      "final_object_position": [
+        0.7348064184188843,
+        -0.05501382052898407,
+        0.3999996781349182
+      ],
+      "place_xy_error": 0.030744651332497597,
+      "place_success": true
+    },
+    {
+      "scene_path": "/home/ubuntu/fruit/projects/robot_taskgen/configs/generated_scenes/scene_000006.json",
+      "seed": 6,
+      "target_object": "red_cube_0",
+      "returncode": 0,
+      "status": "success",
+      "grasp_status": "success",
+      "best_grasp_candidate_id": 1,
+      "grasp_final_z_delta": 0.19852495193481445,
+      "target_position": [
+        0.6599432237009556,
+        0.005127271476431133,
+        0.4
+      ],
+      "final_object_position": [
+        0.6701623797416687,
+        -0.02521336078643799,
+        0.39999982714653015
+      ],
+      "place_xy_error": 0.03201538696885109,
+      "place_success": true
+    },
+    {
+      "scene_path": "/home/ubuntu/fruit/projects/robot_taskgen/configs/generated_scenes/scene_000007.json",
+      "seed": 7,
+      "target_object": "red_cube_0",
+      "returncode": 0,
+      "status": "success",
+      "grasp_status": "success",
+      "best_grasp_candidate_id": 0,
+      "grasp_final_z_delta": 0.15611252188682556,
+      "target_position": [
+        0.6521682621542273,
+        0.023250073661450266,
+        0.4
+      ],
+      "final_object_position": [
+        0.6636133790016174,
+        -0.0035351619590073824,
+        0.39999982714653015
+      ],
+      "place_xy_error": 0.029127981513738632,
+      "place_success": true
+    },
+    {
+      "scene_path": "/home/ubuntu/fruit/projects/robot_taskgen/configs/generated_scenes/scene_000008.json",
+      "seed": 8,
+      "target_object": "red_cube_0",
+      "returncode": 0,
+      "status": "success",
+      "grasp_status": "success",
+      "best_grasp_candidate_id": 1,
+      "grasp_final_z_delta": 0.13195183873176575,
+      "target_position": [
+        0.7498518516576385,
+        -0.14346263938999354,
+        0.4
+      ],
+      "final_object_position": [
+        0.7946023941040039,
+        -0.17709730565547943,
+        0.3999997675418854
+      ],
+      "place_xy_error": 0.055981285870075226,
+      "place_success": true
+    },
+    {
+      "scene_path": "/home/ubuntu/fruit/projects/robot_taskgen/configs/generated_scenes/scene_000009.json",
+      "seed": 9,
+      "target_object": "red_cube_0",
+      "returncode": 0,
+      "status": "success",
+      "grasp_status": "success",
+      "best_grasp_candidate_id": 0,
+      "grasp_final_z_delta": 0.15423285961151123,
+      "target_position": [
+        0.5810939591937909,
+        -0.06424883838590376,
+        0.4
+      ],
+      "final_object_position": [
+        0.5524426698684692,
+        -0.09246604889631271,
+        0.3999997675418854
+      ],
+      "place_xy_error": 0.04021327942609787,
+      "place_success": true
+    },
+    {
+      "scene_path": "/home/ubuntu/fruit/projects/robot_taskgen/configs/generated_scenes/scene_000010.json",
+      "seed": 10,
+      "target_object": "red_cube_0",
+      "returncode": 0,
+      "status": "success",
+      "grasp_status": "success",
+      "best_grasp_candidate_id": 3,
+      "grasp_final_z_delta": 0.05338987708091736,
+      "target_position": [
+        0.7182646127307444,
+        0.02236899558403027,
+        0.4
+      ],
+      "final_object_position": [
+        0.7023429870605469,
+        -0.020105525851249695,
+        0.3999997675418854
+      ],
+      "place_xy_error": 0.04536059871315956,
+      "place_success": true
+    },
+    {
+      "scene_path": "/home/ubuntu/fruit/projects/robot_taskgen/configs/generated_scenes/scene_000011.json",
+      "seed": 11,
+      "target_object": "red_cube_0",
+      "returncode": 0,
+      "status": "success",
+      "grasp_status": "success",
+      "best_grasp_candidate_id": 7,
+      "grasp_final_z_delta": 0.17873722314834595,
+      "target_position": [
+        0.6978845420320107,
+        -0.1886923091801416,
+        0.4
+      ],
+      "final_object_position": [
+        0.6916919350624084,
+        -0.21032792329788208,
+        0.39999979734420776
+      ],
+      "place_xy_error": 0.022504402324557304,
+      "place_success": true
+    },
+    {
+      "scene_path": "/home/ubuntu/fruit/projects/robot_taskgen/configs/generated_scenes/scene_000012.json",
+      "seed": 12,
+      "target_object": "red_cube_0",
+      "returncode": 0,
+      "status": "success",
+      "grasp_status": "success",
+      "best_grasp_candidate_id": 7,
+      "grasp_final_z_delta": 0.1922607421875,
+      "target_position": [
+        0.6974007510165764,
+        -0.03760659954351206,
+        0.4
+      ],
+      "final_object_position": [
+        0.6819945573806763,
+        -0.06834886968135834,
+        0.39999985694885254
+      ],
+      "place_xy_error": 0.03438659384846687,
+      "place_success": true
+    },
+    {
+      "scene_path": "/home/ubuntu/fruit/projects/robot_taskgen/configs/generated_scenes/scene_000013.json",
+      "seed": 13,
+      "target_object": "red_cube_0",
+      "returncode": 0,
+      "status": "place_failed",
+      "grasp_status": "success",
+      "best_grasp_candidate_id": 1,
+      "grasp_final_z_delta": -0.36994272470474243,
+      "target_position": [
+        0.7047840123761714,
+        -0.16484248385486566,
+        0.4
+      ],
+      "final_object_position": [
+        3.876934766769409,
+        -8.016088485717773,
+        0.02499881200492382
+      ],
+      "place_xy_error": 8.467857360839844,
+      "place_success": false
+    },
+    {
+      "scene_path": "/home/ubuntu/fruit/projects/robot_taskgen/configs/generated_scenes/scene_000014.json",
+      "seed": 14,
+      "target_object": "red_cube_0",
+      "returncode": 0,
+      "status": "success",
+      "grasp_status": "success",
+      "best_grasp_candidate_id": 5,
+      "grasp_final_z_delta": 0.138950377702713,
+      "target_position": [
+        0.6260895885152549,
+        -0.13094061137307944,
+        0.4
+      ],
+      "final_object_position": [
+        0.614115834236145,
+        -0.15287937223911285,
+        0.39999979734420776
+      ],
+      "place_xy_error": 0.024993587285280228,
+      "place_success": true
+    },
+    {
+      "scene_path": "/home/ubuntu/fruit/projects/robot_taskgen/configs/generated_scenes/scene_000015.json",
+      "seed": 15,
+      "target_object": "red_cube_0",
+      "returncode": 0,
+      "status": "success",
+      "grasp_status": "success",
+      "best_grasp_candidate_id": 3,
+      "grasp_final_z_delta": 0.10749036073684692,
+      "target_position": [
+        0.74767770678268,
+        -0.19544222336384642,
+        0.4
+      ],
+      "final_object_position": [
+        0.790928304195404,
+        -0.228615865111351,
+        0.39999979734420776
+      ],
+      "place_xy_error": 0.05450785532593727,
+      "place_success": true
+    },
+    {
+      "scene_path": "/home/ubuntu/fruit/projects/robot_taskgen/configs/generated_scenes/scene_000016.json",
+      "seed": 16,
+      "target_object": "red_cube_0",
+      "returncode": 0,
+      "status": "success",
+      "grasp_status": "success",
+      "best_grasp_candidate_id": 3,
+      "grasp_final_z_delta": 0.11526855826377869,
+      "target_position": [
+        0.6496176740914823,
+        -0.022419426873546894,
+        0.4
+      ],
+      "final_object_position": [
+        0.6786777973175049,
+        -0.05000683292746544,
+        0.3999997675418854
+      ],
+      "place_xy_error": 0.04006939008831978,
+      "place_success": true
+    },
+    {
+      "scene_path": "/home/ubuntu/fruit/projects/robot_taskgen/configs/generated_scenes/scene_000017.json",
+      "seed": 17,
+      "target_object": "red_cube_0",
+      "returncode": 0,
+      "status": "place_failed",
+      "grasp_status": "success",
+      "best_grasp_candidate_id": 1,
+      "grasp_final_z_delta": 0.21467968821525574,
+      "target_position": [
+        0.723875727551832,
+        0.05520235691632014,
+        0.4
+      ],
+      "final_object_position": [
+        0.700786292552948,
+        -0.013420483097434044,
+        0.3999996483325958
+      ],
+      "place_xy_error": 0.07240314036607742,
+      "place_success": false
+    },
+    {
+      "scene_path": "/home/ubuntu/fruit/projects/robot_taskgen/configs/generated_scenes/scene_000018.json",
+      "seed": 18,
+      "target_object": "red_cube_0",
+      "returncode": 0,
+      "status": "success",
+      "grasp_status": "success",
+      "best_grasp_candidate_id": 1,
+      "grasp_final_z_delta": 0.05444908142089844,
+      "target_position": [
+        0.6632176076381796,
+        -0.06661063664106268,
+        0.4
+      ],
+      "final_object_position": [
+        0.6680272221565247,
+        -0.09867803752422333,
+        0.39999979734420776
+      ],
+      "place_xy_error": 0.03242608159780502,
+      "place_success": true
+    },
+    {
+      "scene_path": "/home/ubuntu/fruit/projects/robot_taskgen/configs/generated_scenes/scene_000019.json",
+      "seed": 19,
+      "target_object": "red_cube_0",
+      "returncode": 0,
+      "status": "success",
+      "grasp_status": "success",
+      "best_grasp_candidate_id": 3,
+      "grasp_final_z_delta": 0.1034446656703949,
+      "target_position": [
+        0.646900892697414,
+        0.06914057301643273,
+        0.4
+      ],
+      "final_object_position": [
+        0.6497051119804382,
+        0.0168429147452116,
+        0.39999982714653015
+      ],
+      "place_xy_error": 0.05237278714776039,
+      "place_success": true
+    }
+  ]
+}
