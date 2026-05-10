@@ -1,6 +1,8 @@
+import argparse
 import json
 import math
 import random
+import re
 from pathlib import Path
 
 
@@ -203,6 +205,139 @@ def find_target_object_name(scene_objects, target_object_spec):
     return matches[0]
 
 
+
+def is_llm_style_task_template(task: dict) -> bool:
+    """
+    Detect Phase 7 LLM-style semantic task templates.
+
+    Expected high-level schema:
+      - instruction: str
+      - objects: [{"type": "cube", "color": "..."}]
+      - goal.target_object: "red cube"
+      - goal.target_region: "right_side"
+
+    This format intentionally does not contain object positions or target_position.
+    """
+    if not isinstance(task, dict):
+        return False
+
+    if "instruction" not in task or "objects" not in task or "goal" not in task:
+        return False
+
+    goal = task.get("goal", {})
+    target_object = goal.get("target_object")
+
+    if not isinstance(target_object, str):
+        return False
+
+    # Existing debug template uses dict target_object:
+    # {"type": "cube", "color": "red"}
+    # LLM-style template uses string target_object:
+    # "red cube"
+    return True
+
+
+def parse_semantic_target_object(target_object_text: str) -> dict:
+    """
+    Convert strings like "red cube" or "red block" into the original sampler format:
+      {"type": "cube", "color": "red"}
+    """
+    if not isinstance(target_object_text, str):
+        raise ValueError(
+            f"LLM-style goal.target_object must be a string, got {type(target_object_text)}"
+        )
+
+    text = target_object_text.strip().lower()
+    tokens = re.split(r"\s+", text)
+
+    allowed_colors = {"red", "blue", "green", "yellow"}
+    allowed_types = {"cube", "block"}
+
+    color = None
+    obj_type = None
+
+    for token in tokens:
+        if token in allowed_colors:
+            color = token
+        if token in allowed_types:
+            obj_type = token
+
+    if color is None:
+        raise ValueError(
+            f"Could not parse color from LLM-style goal.target_object={target_object_text!r}"
+        )
+
+    if obj_type is None:
+        obj_type = "cube"
+
+    # User-facing instruction may say "block", but this MVP's geometry is cube.
+    if obj_type == "block":
+        obj_type = "cube"
+
+    return {
+        "type": obj_type,
+        "color": color,
+    }
+
+
+def convert_llm_style_task_template(task: dict) -> dict:
+    """
+    Convert Phase 7 LLM-style semantic template to the existing debug-template schema.
+
+    Important:
+    - Do not trust or copy any LLM-generated object position.
+    - Do not trust or copy any LLM-generated target_position.
+    - Existing sampler still generates positions, sizes, concrete names, and target_position.
+    """
+    if not is_llm_style_task_template(task):
+        return task
+
+    objects = task.get("objects", [])
+    if not isinstance(objects, list) or len(objects) != 2:
+        raise ValueError("LLM-style MVP expects exactly 2 objects.")
+
+    converted_objects = []
+    for obj in objects:
+        if not isinstance(obj, dict):
+            raise ValueError(f"Each LLM-style object must be a dict, got: {obj!r}")
+
+        obj_type = str(obj.get("type", "cube")).strip().lower()
+        color = str(obj.get("color", "")).strip().lower()
+
+        if obj_type == "block":
+            obj_type = "cube"
+
+        if obj_type != "cube":
+            raise ValueError(f"This MVP only supports cube objects, got: {obj_type!r}")
+
+        if color not in {"red", "blue", "green", "yellow"}:
+            raise ValueError(f"Unsupported object color in LLM-style template: {color!r}")
+
+        # Only keep semantic fields. Drop position / size / target_position if present.
+        converted_objects.append(
+            {
+                "type": obj_type,
+                "color": color,
+            }
+        )
+
+    goal = task.get("goal", {})
+    target_spec = parse_semantic_target_object(goal.get("target_object"))
+
+    converted = {
+        "task_id": task.get("task_id", "llm_style_task"),
+        "task_type": task.get("task_type", "pick_place"),
+        "instruction": task["instruction"],
+        "seed": int(task.get("seed", 0)),
+        "objects": converted_objects,
+        "goal": {
+            "target_object": target_spec,
+            "target_region": goal.get("target_region", "right_side"),
+        },
+    }
+
+    return converted
+
 def validate_task_template(task: dict):
     if task.get("task_type") != "pick_place":
         raise ValueError("Only task_type='pick_place' is supported in this MVP.")
@@ -289,11 +424,47 @@ def generate_scene_config(task: dict) -> dict:
 
 
 def main():
-    task = load_json(TASK_TEMPLATE_PATH)
-    scene_config = generate_scene_config(task)
-    save_json(scene_config, OUTPUT_SCENE_CONFIG_PATH)
+    parser = argparse.ArgumentParser(
+        description="Generate sampled scene config from a task template."
+    )
+    parser.add_argument(
+        "--template",
+        type=str,
+        default=str(TASK_TEMPLATE_PATH),
+        help="Input task template JSON. Supports original debug template and Phase 7 LLM-style semantic template.",
+    )
+    parser.add_argument(
+        "--output",
+        type=str,
+        default=str(OUTPUT_SCENE_CONFIG_PATH),
+        help="Output scene config JSON path.",
+    )
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=None,
+        help="Override random seed used by the program sampler.",
+    )
+    args = parser.parse_args()
 
-    print(f"Generated scene config: {OUTPUT_SCENE_CONFIG_PATH}")
+    template_path = Path(args.template)
+    output_path = Path(args.output)
+
+    if not template_path.is_absolute():
+        template_path = PROJECT_DIR / template_path
+    if not output_path.is_absolute():
+        output_path = PROJECT_DIR / output_path
+
+    task = load_json(template_path)
+    task = convert_llm_style_task_template(task)
+
+    if args.seed is not None:
+        task["seed"] = int(args.seed)
+
+    scene_config = generate_scene_config(task)
+    save_json(scene_config, output_path)
+
+    print(f"Generated scene config: {output_path}")
     print(json.dumps(scene_config, indent=2))
 
 

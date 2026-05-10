@@ -1,0 +1,20 @@
+{
+  "task_id": "task_000004",
+  "instruction": "pick up the green block and put it in the right-side area",
+  "objects": [
+    {
+      "type": "cube",
+      "color": "green"
+    },
+    {
+      "type": "cube",
+      "color": "yellow"
+    }
+  ],
+  "goal": {
+    "target_object": "green cube",
+    "target_region": "right_side"
+  },
+  "source": "local_template_generator",
+  "notes": "LLM-style semantic task only; positions are sampled later by program sampler."
+}

@@ -1,0 +1,20 @@
+{
+  "task_id": "task_000001",
+  "instruction": "put the blue cube on the right side of the table",
+  "objects": [
+    {
+      "type": "cube",
+      "color": "yellow"
+    },
+    {
+      "type": "cube",
+      "color": "blue"
+    }
+  ],
+  "goal": {
+    "target_object": "blue cube",
+    "target_region": "right_side"
+  },
+  "source": "local_template_generator",
+  "notes": "LLM-style semantic task only; positions are sampled later by program sampler."
+}

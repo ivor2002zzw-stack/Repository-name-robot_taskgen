@@ -1,7 +1,7 @@
 {
-  "task_id": "task_0001",
-  "instruction": "pick the red cube and place it on the right side of the table",
-  "seed": 42,
+  "task_id": "task_000000",
+  "instruction": "Pick the red cube and place it on the right side of the table.",
+  "seed": 0,
   "table": {
     "center": [
       0.5,
@@ -21,14 +21,14 @@
       "type": "cube",
       "color": "red",
       "size": [
-        0.06,
-        0.06,
-        0.06
+        0.05,
+        0.05,
+        0.05
       ],
       "position": [
-        0.5239426798457885,
-        -0.2579991395821867,
-        0.405
+        0.5444421851525049,
+        -0.19694319179417882,
+        0.4
       ]
     },
     {
@@ -36,14 +36,14 @@
       "type": "cube",
       "color": "blue",
       "size": [
-        0.06,
-        0.06,
-        0.06
+        0.05,
+        0.05,
+        0.05
       ],
       "position": [
-        0.44600703640858863,
-        -0.06651838927767659,
-        0.405
+        0.4809371793994028,
+        -0.0611624874560555,
+        0.4
       ]
     }
   ],
@@ -51,9 +51,9 @@
     "target_object": "red_cube_0",
     "target_region": "right_side",
     "target_position": [
-      0.7052001064078821,
-      0.07774777446608097,
-      0.405
+      0.6669167026326634,
+      -0.09066778288838814,
+      0.4
     ]
   },
   "camera": {
