@@ -29,19 +29,35 @@ from pathlib import Path
 
 
 COLORS = ["red", "blue", "green", "yellow"]
+REGIONS = ["right_side", "left_side", "front_side", "back_side", "center"]
 
-INSTRUCTION_TEMPLATES = [
-    "pick the {color} cube and place it on the right side of the table",
-    "move the {color} cube to the right side of the table",
-    "place the {color} block near the right side",
-    "put the target cube in the right-side region",
-    "pick up the {color} block and put it in the right-side area",
-    "move the {color} block into the right-side region",
-    "take the {color} cube and place it on the right side",
-    "put the {color} cube on the right side of the table",
-    "relocate the {color} block to the right side",
-    "place the target {color} cube in the right-side region",
-]
+INSTRUCTION_TEMPLATES_BY_REGION = {
+    "right_side": [
+        "pick up the {color} cube and place it on the right side of the table",
+        "move the {color} cube to the right side of the table",
+        "take the {color} cube and place it on the right side",
+    ],
+    "left_side": [
+        "pick up the {color} cube and place it on the left side of the table",
+        "move the {color} cube to the left side of the table",
+        "put the {color} cube on the left side of the table",
+    ],
+    "front_side": [
+        "move the {color} cube to the front side of the table",
+        "pick up the {color} cube and place it on the front side of the table",
+        "put the {color} cube on the front side of the table",
+    ],
+    "back_side": [
+        "take the {color} cube and put it on the back side of the table",
+        "move the {color} cube to the back side of the table",
+        "place the {color} cube on the back side of the table",
+    ],
+    "center": [
+        "place the {color} cube in the center of the table",
+        "move the {color} cube to the center of the table",
+        "pick up the {color} cube and place it in the center of the table",
+    ],
+}
 
 NOTES = "LLM-style semantic task only; positions are sampled later by program sampler."
 
@@ -49,8 +65,9 @@ NOTES = "LLM-style semantic task only; positions are sampled later by program sa
 def build_task(task_index: int, rng: random.Random) -> dict:
     object_colors = rng.sample(COLORS, 2)
     target_color = rng.choice(object_colors)
+    target_region = rng.choice(REGIONS)
 
-    instruction_template = rng.choice(INSTRUCTION_TEMPLATES)
+    instruction_template = rng.choice(INSTRUCTION_TEMPLATES_BY_REGION[target_region])
     instruction = instruction_template.format(color=target_color)
 
     task = {
@@ -68,7 +85,7 @@ def build_task(task_index: int, rng: random.Random) -> dict:
         ],
         "goal": {
             "target_object": f"{target_color} cube",
-            "target_region": "right_side",
+            "target_region": target_region,
         },
         "source": "local_template_generator",
         "notes": NOTES,

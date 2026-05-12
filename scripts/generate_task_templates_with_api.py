@@ -11,6 +11,13 @@ from pathlib import Path
 
 ALLOWED_COLORS = {"red", "blue", "green", "yellow"}
 ALLOWED_TYPES = {"cube"}
+ALLOWED_REGIONS = {
+    "right_side",
+    "left_side",
+    "front_side",
+    "back_side",
+    "center",
+}
 DEFAULT_MODEL = "gpt-5.5"
 
 
@@ -43,7 +50,7 @@ The JSON schema must be exactly:
   ],
   "goal": {{
     "target_object": string,
-    "target_region": "right_side"
+    "target_region": string
   }}
 }}
 
@@ -54,12 +61,12 @@ Constraints:
 - colors must be two different values chosen only from: red, blue, green, yellow.
 - goal.target_object must be a string in the format "<color> cube".
 - The color in goal.target_object must match one of the object colors.
-- goal.target_region must be exactly "right_side".
+- goal.target_region must be one of: right_side, left_side, front_side, back_side, center.
 - Do not use "block"; use "cube".
 - Do not include object position.
 - Do not include target_position.
 - Do not include Python code.
-- Do not include robot control commands.
+- Do not include robot action, joint action, low-level control command, or robot control commands.
 - The instruction should be a natural-language tabletop pick-and-place instruction.
 {user_part}
 """
@@ -200,8 +207,10 @@ def validate_task(task: dict) -> list[str]:
         elif m.group(1) not in colors:
             errors.append("goal.target_object color must match one object color")
 
-    if target_region != "right_side":
-        errors.append("goal.target_region must be exactly 'right_side'")
+    if target_region not in ALLOWED_REGIONS:
+        errors.append(
+            f"goal.target_region must be one of {sorted(ALLOWED_REGIONS)}, got {target_region!r}"
+        )
 
     if "target_position" in goal:
         errors.append("goal must not include target_position")

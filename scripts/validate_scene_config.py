@@ -11,6 +11,21 @@ EPS = 1e-4
 TABLE_MARGIN = 0.02
 OBJECT_MARGIN = 0.02
 TARGET_MARGIN = 0.08
+ALLOWED_REGIONS = {
+    "right_side",
+    "left_side",
+    "front_side",
+    "back_side",
+    "center",
+}
+
+REGION_BOUNDS = {
+    "right_side": (0.58, 0.75, -0.20, 0.07),
+    "left_side": (0.25, 0.42, -0.20, 0.07),
+    "front_side": (0.38, 0.62, -0.25, -0.12),
+    "back_side": (0.38, 0.62, 0.08, 0.20),
+    "center": (0.43, 0.57, -0.10, 0.05),
+}
 
 
 def load_json(path: Path) -> dict:
@@ -150,9 +165,6 @@ def validate_target(scene: dict, errors: list):
     if target_object not in names:
         add_error(errors, f"target_object not found in objects: {target_object}")
 
-    if target_region != "right_side":
-        add_error(errors, f"MVP only supports target_region='right_side', got {target_region}")
-
     x_min, x_max, y_min, y_max = get_table_bounds(scene)
 
     tx, ty, tz = target_position
@@ -162,10 +174,23 @@ def validate_target(scene: dict, errors: list):
     if not (y_min + TABLE_MARGIN <= ty <= y_max - TABLE_MARGIN):
         add_error(errors, f"target_position y out of table bounds: {ty}")
 
-    # right_side 简单定义：x >= table center x + 0.08
-    table_center_x = scene["table"]["center"][0]
-    if tx < table_center_x + 0.08:
-        add_error(errors, f"target_position is not in right_side region: x={tx}")
+    if target_region not in ALLOWED_REGIONS:
+        add_error(
+            errors,
+            f"target_region must be one of {sorted(ALLOWED_REGIONS)}, got {target_region!r}",
+        )
+    else:
+        rx_min, rx_max, ry_min, ry_max = REGION_BOUNDS[target_region]
+        if not (rx_min - EPS <= tx <= rx_max + EPS):
+            add_error(
+                errors,
+                f"target_position x={tx} is outside {target_region} bounds [{rx_min}, {rx_max}]",
+            )
+        if not (ry_min - EPS <= ty <= ry_max + EPS):
+            add_error(
+                errors,
+                f"target_position y={ty} is outside {target_region} bounds [{ry_min}, {ry_max}]",
+            )
 
     # target z 高度应和 cube 中心高度一致
     target_obj = None

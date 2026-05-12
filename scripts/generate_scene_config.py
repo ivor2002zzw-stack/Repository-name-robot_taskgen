@@ -36,11 +36,21 @@ DISTRACTOR_SAMPLE_X_MAX = 0.62
 DISTRACTOR_SAMPLE_Y_MIN = -0.10
 DISTRACTOR_SAMPLE_Y_MAX = 0.05
 
-# right_side 暂时定义成 x 较大的区域
-RIGHT_SIDE_X_MIN = 0.58
-RIGHT_SIDE_X_MAX = 0.75
-RIGHT_SIDE_Y_MIN = -0.22
-RIGHT_SIDE_Y_MAX = 0.22
+ALLOWED_REGIONS = {
+    "right_side",
+    "left_side",
+    "front_side",
+    "back_side",
+    "center",
+}
+
+REGION_BOUNDS = {
+    "right_side": (0.58, 0.75, -0.20, 0.07),
+    "left_side": (0.25, 0.42, -0.20, 0.07),
+    "front_side": (0.38, 0.62, -0.25, -0.12),
+    "back_side": (0.38, 0.62, 0.08, 0.20),
+    "center": (0.43, 0.57, -0.10, 0.05),
+}
 
 OBJECT_MARGIN = 0.06
 TARGET_MARGIN = 0.10
@@ -149,37 +159,31 @@ def sample_object_positions(rng: random.Random, task_objects, target_object_spec
     return [[xy[0], xy[1], z] for xy in positions_xy]
 
 
-def sample_target_position(rng: random.Random, object_positions):
-    object_xy_list = [[p[0], p[1]] for p in object_positions]
-    min_dist = CUBE_SIZE + TARGET_MARGIN
-
-    # Empirical stable placement range for current Franka base + RMPFlow +
-    # real grasp primitive. Positive-y targets beyond roughly 0.08 m caused
-    # transport/place failures while grasp remained successful.
-    stable_target_y_min = -0.20
-    stable_target_y_max = 0.07
-
-    target_y_min = max(RIGHT_SIDE_Y_MIN, stable_target_y_min)
-    target_y_max = min(RIGHT_SIDE_Y_MAX, stable_target_y_max)
-
-    if target_y_min >= target_y_max:
-        raise RuntimeError(
-            f"Empty stable target y range: [{target_y_min}, {target_y_max}]"
+def sample_target_position_by_region(region: str, rng: random.Random, existing_object_positions):
+    if region not in ALLOWED_REGIONS:
+        raise ValueError(
+            f"Unsupported target_region={region!r}. Expected one of {sorted(ALLOWED_REGIONS)}."
         )
+
+    object_xy_list = [[p[0], p[1]] for p in existing_object_positions]
+    min_dist = CUBE_SIZE + TARGET_MARGIN
+    x_min, x_max, y_min, y_max = REGION_BOUNDS[region]
 
     for _try in range(MAX_SAMPLE_TRIES):
-        xy = sample_xy(
-            rng,
-            RIGHT_SIDE_X_MIN,
-            RIGHT_SIDE_X_MAX,
-            target_y_min,
-            target_y_max,
-        )
+        xy = sample_xy(rng, x_min, x_max, y_min, y_max)
 
         if is_far_enough(xy, object_xy_list, min_dist):
             return [xy[0], xy[1], cube_center_z()]
 
-    raise RuntimeError("Failed to sample valid target position.")
+    raise RuntimeError(
+        f"Failed to sample valid target_position for region={region!r} "
+        f"within bounds x=[{x_min}, {x_max}], y=[{y_min}, {y_max}] "
+        f"after {MAX_SAMPLE_TRIES} tries."
+    )
+
+
+def sample_target_position(rng: random.Random, object_positions):
+    return sample_target_position_by_region("right_side", rng, object_positions)
 
 
 def make_object_name(obj: dict, index: int) -> str:
@@ -214,7 +218,7 @@ def is_llm_style_task_template(task: dict) -> bool:
       - instruction: str
       - objects: [{"type": "cube", "color": "..."}]
       - goal.target_object: "red cube"
-      - goal.target_region: "right_side"
+      - goal.target_region: one of right_side, left_side, front_side, back_side, center
 
     This format intentionally does not contain object positions or target_position.
     """
@@ -358,8 +362,11 @@ def validate_task_template(task: dict):
         raise ValueError(f"Duplicate object colors are not allowed in MVP: {colors}")
 
     goal = task.get("goal", {})
-    if goal.get("target_region") != "right_side":
-        raise ValueError("This MVP only supports target_region='right_side'.")
+    target_region = goal.get("target_region")
+    if target_region not in ALLOWED_REGIONS:
+        raise ValueError(
+            f"Unsupported target_region={target_region!r}. Expected one of {sorted(ALLOWED_REGIONS)}."
+        )
 
     target = goal.get("target_object")
     if not target:
@@ -397,7 +404,11 @@ def generate_scene_config(task: dict) -> dict:
         task["goal"]["target_object"],
     )
 
-    target_position = sample_target_position(rng, object_positions)
+    target_position = sample_target_position_by_region(
+        task["goal"]["target_region"],
+        rng,
+        object_positions,
+    )
 
     scene_config = {
         "task_id": task["task_id"],
