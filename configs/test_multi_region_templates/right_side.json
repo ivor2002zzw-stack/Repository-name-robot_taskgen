@@ -1,0 +1,14 @@
+{
+  "task_id": "test_right_side",
+  "instruction": "pick the red cube and place it in the right_side region",
+  "task_type": "pick_place",
+  "seed": 0,
+  "objects": [
+    {"type": "cube", "color": "red"},
+    {"type": "cube", "color": "blue"}
+  ],
+  "goal": {
+    "target_object": {"type": "cube", "color": "red"},
+    "target_region": "right_side"
+  }
+}

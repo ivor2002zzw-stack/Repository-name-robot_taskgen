@@ -1,0 +1,27 @@
+{
+  "task_id": "task_000009_right_side",
+  "instruction": "pick the yellow cube and place it on the right side of the table",
+  "objects": [
+    {
+      "type": "cube",
+      "color": "red"
+    },
+    {
+      "type": "cube",
+      "color": "yellow"
+    }
+  ],
+  "goal": {
+    "target_object": {
+      "type": "cube",
+      "color": "yellow"
+    },
+    "target_region": "right_side"
+  },
+  "source": "local_template_generator",
+  "notes": "LLM-style semantic task only; positions are sampled later by program sampler.",
+  "task_type": "pick_place",
+  "template_source": "configs/verified_task_templates/task_000009.json",
+  "schema_version": "task_template_v1",
+  "region_set": "Stable3Region-v1"
+}

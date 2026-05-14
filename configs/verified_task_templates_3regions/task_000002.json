@@ -1,0 +1,27 @@
+{
+  "task_id": "task_000000_front_side",
+  "instruction": "pick up the yellow block and put it in the front side",
+  "objects": [
+    {
+      "type": "cube",
+      "color": "yellow"
+    },
+    {
+      "type": "cube",
+      "color": "blue"
+    }
+  ],
+  "goal": {
+    "target_object": {
+      "type": "cube",
+      "color": "yellow"
+    },
+    "target_region": "front_side"
+  },
+  "source": "local_template_generator",
+  "notes": "LLM-style semantic task only; positions are sampled later by program sampler.",
+  "task_type": "pick_place",
+  "template_source": "configs/verified_task_templates/task_000000.json",
+  "schema_version": "task_template_v1",
+  "region_set": "Stable3Region-v1"
+}

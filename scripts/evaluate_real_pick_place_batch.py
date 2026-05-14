@@ -8,7 +8,7 @@ from pathlib import Path
 
 
 PROJECT_DIR = Path("/home/ubuntu/fruit/projects/robot_taskgen")
-ISAAC_PYTHON = Path("/home/ubuntu/fruit/software/isaacsim/python.sh")
+ISAAC_PYTHON = Path("/home/shu/ENTER/envs/lehome_v1/bin/python3")
 
 DEFAULT_SCENE_DIR = PROJECT_DIR / "configs" / "generated_scenes"
 DEFAULT_OUTPUT = PROJECT_DIR / "outputs" / "real_pick_place_batch_summary.json"
